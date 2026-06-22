@@ -1,0 +1,68 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fascinate+Inline&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <div class="todo-container">
+        <header>
+            <h1>Todo Avançado</h1>
+        </header>
+
+        <form id="todo-form" onsubmit="tratarSubmissaoFormulario(event)">
+            <p> Adicione a sua tarefa:</p>
+            <div class="form-control">
+                <input type="text" id="todo-input" placeholder="O que você vai fazer?">
+                <button type="submit">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+        </form>
+
+        <form id="edit-form" class="hide" onsubmit="tratarSubmissaoFormularioEdicao(event)">
+            <p> Edite a sua tarefa:</p>
+            <div class="form-control">
+                <input type="text" id="edit-input">
+                <button type="submit">
+                    <i class="fa-solid fa-check-double"></i>
+                </button>
+            </div>
+            <button type="button" id="cancel-edit-btn" onclick="tratarCancelamentoEdicao()">Cancelar</button>
+        </form>
+
+        <div class="toolbar">
+            <div id="search">
+                <h4>Pesquisar:</h4>
+                <form>
+                    <div class="form-control-search">
+                        <input type="text" id="search-input" placeholder="Buscar" onkeyup="tratarPesquisa()">
+                        <button id="erase-button" type="button" onclick="tratarLimpezaPesquisa()"> <i class="fa-solid fa-delete-left"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div id="filter">
+                <h4>Filtrar:</h4>
+                <select id="filter-select" onchange="tratarFiltro()">
+                    <option value="all">Todos</option>
+                    <option value="done">Feitos</option>
+                    <option value="todo">Pendentes</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="todo-list">
+        </div>
+    </div>
+</body>
+</html>
